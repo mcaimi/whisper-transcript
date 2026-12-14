@@ -6,13 +6,47 @@ whisper:
     "Whisper Medium": "openai/whisper-medium"
     "Whisper Small": "openai/whisper-small"
     "Whisper Tiny": "openai/whisper-tiny"
+    # CTranslate2 checkpoints, listed only when the `faster` extra is installed.
+    # `compute_type` (e.g. int8, int8_float16, float16) can be set per model.
+    "Faster Whisper Large v3":
+      repo: "Systran/faster-whisper-large-v3"
+      backend: "faster-whisper"
+    "Faster Whisper Large v3 Turbo":
+      repo: "deepdml/faster-whisper-large-v3-turbo-ct2"
+      backend: "faster-whisper"
+    "Faster Whisper Medium":
+      repo: "Systran/faster-whisper-medium"
+      backend: "faster-whisper"
+    "Faster Whisper Small":
+      repo: "Systran/faster-whisper-small"
+      backend: "faster-whisper"
+    "Faster Whisper Base":
+      repo: "Systran/faster-whisper-base"
+      backend: "faster-whisper"
+    "Faster Whisper Tiny":
+      repo: "Systran/faster-whisper-tiny"
+      backend: "faster-whisper"
   revision: "main"
 
+faster_whisper:
+  # CPU threads for CTranslate2 (0 = library default)
+  cpu_threads: 0
+
 huggingface:
-  apitoken: "your_api_token"
+  # prefer the HF_TOKEN environment variable over storing a token here
+  apitoken: ""
   local_dir: "/tmp/cache/huggingface/local_repo"
   cache_dir: "/tmp/cache/huggingface"
 
 features:
   supported_audio_formats: ["mp3", "wav"]
   supported_video_formats: ["mp4"]
+  languages: ["English", "German", "French", "Italian", "Spanish"]
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  max_upload_mb: 500
+  media_ttl_minutes: 120
+  # origins allowed to call the API from another host (e.g. a dev server)
+  cors_origins: []
